@@ -438,6 +438,61 @@
       margin: 0;
     }
 
+    .state-tracker {
+      padding-block: 32px;
+      border-top: 1px solid #dde6df;
+      background: var(--green-50);
+    }
+
+    .state-tracker h2 {
+      margin-bottom: 16px;
+      font-size: clamp(24px, 3vw, 32px);
+    }
+
+    .state-tracker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .state-tracker-item {
+      padding: 14px;
+      border: 1px solid #dde6df;
+      border-radius: 12px;
+      background: var(--white);
+    }
+
+    .state-tracker-item h3 {
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+
+    .state-tracker-item p,
+    .state-tracker-item ul {
+      margin: 0;
+    }
+
+    .state-tracker-errors {
+      padding-left: 20px;
+    }
+
+    .state-tracker-values {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .state-tracker-values dt {
+      font-weight: 800;
+    }
+
+    .state-tracker-values dd {
+      min-height: 1.6em;
+      margin: 0;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
     @media (max-width: 820px) {
       .header-inner {
         min-height: 64px;
@@ -475,6 +530,10 @@
 
       .benefit-grid,
       .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .state-tracker-grid {
         grid-template-columns: 1fr;
       }
 
@@ -665,11 +724,49 @@
     </div>
   </footer>
 
+  <section class="state-tracker" id="state-tracker" aria-labelledby="state-tracker-title">
+    <div class="container">
+      <h2 id="state-tracker-title">Khung theo dõi state (chỉ dùng khi học)</h2>
+      <div class="state-tracker-grid">
+        <div class="state-tracker-item">
+          <h3>Trạng thái hiện tại của form</h3>
+          <p data-tracker-state></p>
+        </div>
+        <div class="state-tracker-item">
+          <h3>Các thông báo lỗi hiện có</h3>
+          <ul class="state-tracker-errors" data-tracker-errors></ul>
+        </div>
+        <div class="state-tracker-item">
+          <h3>Nội dung hiện tại của từng ô</h3>
+          <dl class="state-tracker-values">
+            <div>
+              <dt>Họ tên</dt>
+              <dd data-tracker-value="fullname"></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd data-tracker-value="email"></dd>
+            </div>
+            <div>
+              <dt>Nhu cầu</dt>
+              <dd data-tracker-value="need"></dd>
+            </div>
+          </dl>
+        </div>
+        <div class="state-tracker-item">
+          <h3>Số mục trong danh sách tạm</h3>
+          <p data-tracker-request-count></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <script>
     const form = document.getElementById("registration-form");
     const submitButton = form.querySelector('button[type="submit"]');
     const statusMessage = document.getElementById("form-status");
     const submittedRequestsList = document.getElementById("submitted-requests-list");
+    const stateTracker = document.getElementById("state-tracker");
     const fields = [
       {
         input: document.getElementById("fullname"),
@@ -701,12 +798,38 @@
       error: "Có thông tin chưa hợp lệ. Vui lòng kiểm tra các ô được đánh dấu."
     };
 
+    function renderStateTracker() {
+      stateTracker.querySelector("[data-tracker-state]").textContent = formState;
+
+      const errorList = stateTracker.querySelector("[data-tracker-errors]");
+      errorList.replaceChildren();
+      const visibleErrors = fields.filter((field) => !field.error.hidden);
+      if (visibleErrors.length === 0) {
+        const item = document.createElement("li");
+        item.textContent = "Không có thông báo lỗi.";
+        errorList.append(item);
+      } else {
+        for (const field of visibleErrors) {
+          const item = document.createElement("li");
+          item.textContent = `${field.input.labels[0].textContent}: ${field.error.textContent}`;
+          errorList.append(item);
+        }
+      }
+
+      for (const field of fields) {
+        stateTracker.querySelector(`[data-tracker-value="${field.input.id}"]`).textContent =
+          field.input.value || "(trống)";
+      }
+      stateTracker.querySelector("[data-tracker-request-count]").textContent = submittedRequests.length;
+    }
+
     function renderFormState() {
       const isSending = formState === "sending";
       submitButton.disabled = isSending;
       submitButton.textContent = isSending ? "Đang gửi…" : "Gửi yêu cầu";
       statusMessage.textContent = messagesByState[formState];
       statusMessage.hidden = formState === "idle";
+      renderStateTracker();
     }
 
     function renderSubmittedRequests() {
@@ -717,9 +840,11 @@
         item.textContent = `${request.name} — ${request.email}`;
         submittedRequestsList.append(item);
       }
+      renderStateTracker();
     }
 
     renderFormState();
+    form.addEventListener("input", renderStateTracker);
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
