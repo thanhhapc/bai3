@@ -372,6 +372,10 @@
       font-weight: 700;
     }
 
+    .form-status[hidden] {
+      display: none;
+    }
+
     .field-error {
       margin: 0;
       padding: 8px 10px;
@@ -609,6 +613,7 @@
             <p class="field-error" id="need-error" aria-live="polite" hidden></p>
           </div>
           <button class="button" type="submit">Gửi yêu cầu</button>
+          <p class="form-status" id="form-status" role="status" aria-atomic="true" hidden></p>
         </form>
       </div>
     </section>
@@ -623,6 +628,8 @@
 
   <script>
     const form = document.getElementById("registration-form");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const statusMessage = document.getElementById("form-status");
     const fields = [
       {
         input: document.getElementById("fullname"),
@@ -644,13 +651,37 @@
       }
     ];
 
+    let formState = "idle";
+
+    const messagesByState = {
+      idle: "",
+      sending: "Đang gửi yêu cầu…",
+      success: "Đã nhận yêu cầu của bạn (giả lập)",
+      error: "Có thông tin chưa hợp lệ. Vui lòng kiểm tra các ô được đánh dấu."
+    };
+
+    function renderFormState() {
+      const isSending = formState === "sending";
+      submitButton.disabled = isSending;
+      submitButton.textContent = isSending ? "Đang gửi…" : "Gửi yêu cầu";
+      statusMessage.textContent = messagesByState[formState];
+      statusMessage.hidden = formState === "idle";
+    }
+
+    renderFormState();
+
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+      if (formState === "sending") {
+        return;
+      }
 
+      let isFormValid = true;
       for (const field of fields) {
         const valid = field.isValid(field.input.value);
         field.error.textContent = valid ? "" : field.message;
         field.error.hidden = valid;
+        isFormValid = isFormValid && valid;
 
         if (valid) {
           field.input.removeAttribute("aria-invalid");
@@ -660,6 +691,21 @@
           field.input.setAttribute("aria-describedby", field.error.id);
         }
       }
+
+      if (!isFormValid) {
+        formState = "error";
+        renderFormState();
+        return;
+      }
+
+      formState = "sending";
+      renderFormState();
+
+      setTimeout(() => {
+        form.reset();
+        formState = "success";
+        renderFormState();
+      }, 1500);
     });
   </script>
 </body>
