@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tư vấn Xanh - tư vấn chuyển đổi số dành cho chủ cửa hàng nhỏ.">
+  <title>Tư vấn Xanh</title>
+  <style>
+    :root {
+      --green-900: #14532d;
+      --green-700: #15803d;
+      --green-600: #16a34a;
+      --green-100: #dcfce7;
+      --green-50: #f0fdf4;
+      --ink: #17211b;
+      --muted: #4b5b50;
+      --white: #ffffff;
+      --border: #cbd5ce;
+      --focus: #ca8a04;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #e5ebe7;
+    }
+
+    .header-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green-900);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green-100);
+      color: var(--green-700);
+      font-size: 18px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .nav a:hover {
+      color: var(--green-700);
+    }
+
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 20px;
+      background: var(--green-700);
+      color: var(--white);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .button:hover {
+      background: var(--green-900);
+      transform: translateY(-1px);
+    }
+
+    .button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .hero {
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--green-50), #ffffff 68%);
+    }
+
+    .hero-inner {
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      align-items: center;
+      gap: 48px;
+      padding-block: 64px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green-700);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin-bottom: 18px;
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-copy {
+      max-width: 580px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 19px;
+    }
+
+    .hero-visual {
+      min-height: 350px;
+      display: grid;
+      place-items: center;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 65% 35%, rgba(255, 255, 255, 0.88) 0 8%, transparent 9%),
+        linear-gradient(145deg, #bbf7d0, #86efac);
+    }
+
+    .shop-card {
+      width: min(290px, 76%);
+      padding: 28px;
+      border: 1px solid rgba(21, 128, 61, 0.16);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 18px 50px rgba(20, 83, 45, 0.16);
+    }
+
+    .shop-card strong {
+      display: block;
+      margin-bottom: 18px;
+      color: var(--green-900);
+      font-size: 20px;
+    }
+
+    .progress-row {
+      height: 10px;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e7ede9;
+    }
+
+    .progress-row span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--green-600);
+    }
+
+    section {
+      scroll-margin-top: 84px;
+    }
+
+    .section {
+      padding-block: 80px;
+    }
+
+    .section-heading {
+      max-width: 620px;
+      margin-bottom: 36px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 10px;
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.15;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .benefit-grid,
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .benefit-card,
+    .process-step {
+      border: 1px solid #dde6df;
+      border-radius: 16px;
+      background: var(--white);
+      padding: 28px;
+    }
+
+    .benefit-card {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      align-items: center;
+      column-gap: 14px;
+      box-shadow: 0 10px 30px rgba(20, 83, 45, 0.06);
+    }
+
+    .benefit-card h3 {
+      margin-bottom: 0;
+    }
+
+    .benefit-card p {
+      grid-column: 1 / -1;
+      margin-top: 14px;
+    }
+
+    .benefit-icon,
+    .step-number {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      background: var(--green-100);
+      color: var(--green-900);
+      font-weight: 900;
+    }
+
+    .benefit-icon {
+      margin: 0;
+    }
+
+    .benefit-card h3,
+    .process-step h3 {
+      margin-bottom: 8px;
+      font-size: 21px;
+    }
+
+    .benefit-card p,
+    .process-step p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .process {
+      background: var(--green-50);
+    }
+
+    .cta {
+      background: var(--green-900);
+      color: var(--white);
+    }
+
+    .cta-inner {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .cta-copy h2 {
+      margin-bottom: 12px;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.12;
+    }
+
+    .cta-copy p {
+      color: #d7e8dc;
+      font-size: 18px;
+    }
+
+    .registration-form {
+      display: grid;
+      gap: 16px;
+      padding: 28px;
+      border-radius: 18px;
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .form-field {
+      display: grid;
+      gap: 7px;
+    }
+
+    label {
+      font-weight: 800;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    input {
+      height: 48px;
+      padding-inline: 14px;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      padding: 12px 14px;
+    }
+
+    .registration-form .button {
+      width: 100%;
+      border: 1px solid var(--green-700);
+      background: var(--green-100);
+      color: var(--green-900);
+    }
+
+    .form-status {
+      min-height: 24px;
+      margin: 0;
+      color: var(--green-900);
+      font-weight: 700;
+    }
+
+    .site-footer {
+      background: #0f3d22;
+      color: #dbe9df;
+    }
+
+    .footer-inner {
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    @media (max-width: 820px) {
+      .header-inner {
+        min-height: 64px;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        padding-block: 10px;
+      }
+
+      .nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+
+      .header-cta {
+        min-height: 44px;
+        padding-inline: 14px;
+      }
+
+      .hero-inner,
+      .cta-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner {
+        min-height: auto;
+        padding-block: 48px;
+      }
+
+      .hero-visual {
+        min-height: 260px;
+      }
+
+      .benefit-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-inner {
+        gap: 32px;
+      }
+
+      .section {
+        padding-block: 64px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .logo {
+        font-size: 17px;
+      }
+
+      .logo-mark {
+        width: 32px;
+        height: 32px;
+      }
+
+      .header-cta {
+        font-size: 14px;
+      }
+
+      h1 {
+        font-size: 42px;
+      }
+
+      .hero-copy,
+      .section-heading p,
+      .cta-copy p {
+        font-size: 16px;
+      }
+
+      .benefit-card,
+      .process-step,
+      .registration-form {
+        padding: 22px;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#" aria-label="Tư vấn Xanh - Trang chủ">
+        <span class="logo-mark" aria-hidden="true">&#10003;</span>
+        <span>Tư vấn Xanh</span>
+      </a>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a href="#loi-ich">Lợi ích</a>
+        <a href="#quy-trinh">Quy trình</a>
+        <a href="#lien-he">Liên hệ</a>
+        <a class="button header-cta" href="#dang-ky">Đăng ký tư vấn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div>
+          <p class="eyebrow">Chuyển đổi số cho cửa hàng nhỏ</p>
+          <h1 id="hero-title">Làm chủ cửa hàng, nhẹ nhàng hơn mỗi ngày</h1>
+          <p class="hero-copy">
+            Tư vấn Xanh giúp bạn chọn công cụ số phù hợp để quản lý cửa hàng
+            gọn gàng hơn và có thêm thời gian phục vụ khách.
+          </p>
+          <a class="button" href="#dang-ky">Đăng ký tư vấn</a>
+        </div>
+        <div class="hero-visual" aria-label="Minh họa kế hoạch vận hành cửa hàng">
+          <div class="shop-card" aria-hidden="true">
+            <strong>Kế hoạch của bạn</strong>
+            <span>Gói tư vấn</span>
+            <div class="progress-row"><span style="width: 72%"></span></div>
+            <small>3 bước triển khai</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="loi-ich" aria-labelledby="benefit-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Vì sao chọn chúng tôi</p>
+          <h2 id="benefit-title">Công nghệ phù hợp, không phức tạp</h2>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">1</div>
+            <h3>Dễ hiểu</h3>
+            <p>Hiểu công cụ và cách dùng qua hướng dẫn gần gũi, dễ áp dụng.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">2</div>
+            <h3>Đúng nhu cầu</h3>
+            <p>Chọn giải pháp số theo đúng quy mô và cách cửa hàng đang hoạt động.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">3</div>
+            <h3>Tiết kiệm thời gian</h3>
+            <p>Đơn giản hóa việc quản lý để bạn tập trung vào khách hàng.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" id="quy-trinh" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Quy trình đơn giản</p>
+          <h2 id="process-title">Chỉ 3 bước để bắt đầu</h2>
+        </div>
+        <div class="process-grid">
+          <article class="process-step">
+            <div class="step-number">1</div>
+            <h3>Gửi yêu cầu</h3>
+            <p>Điền thông tin và mô tả ngắn gọn nhu cầu của cửa hàng.</p>
+          </article>
+          <article class="process-step">
+            <div class="step-number">2</div>
+            <h3>Trao đổi</h3>
+            <p>Chúng tôi cùng bạn làm rõ mục tiêu và những khó khăn hiện tại.</p>
+          </article>
+          <article class="process-step">
+            <div class="step-number">3</div>
+            <h3>Nhận đề xuất</h3>
+            <p>Nhận hướng dẫn và kế hoạch phù hợp để bắt đầu triển khai.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta" id="dang-ky" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <div class="cta-copy">
+          <p class="eyebrow" style="color: #86efac">Bắt đầu ngay</p>
+          <h2 id="cta-title">Cần tư vấn cho cửa hàng của bạn?</h2>
+          <p>Để lại thông tin trong biểu mẫu minh họa. Dữ liệu không được gửi đi hoặc lưu lại.</p>
+        </div>
+        <form class="registration-form" id="registration-form">
+          <div class="form-field">
+            <label for="fullname">Họ tên</label>
+            <input id="fullname" name="fullname" type="text" autocomplete="name" required>
+          </div>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="form-field">
+            <label for="need">Nhu cầu</label>
+            <textarea id="need" name="need" required></textarea>
+          </div>
+          <button class="button" type="button">Gửi yêu cầu</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="lien-he">
+    <div class="container footer-inner">
+      <p><strong>Tư vấn Xanh</strong></p>
+      <p>Email: lienhe@tuvanxanh.example.com &nbsp; | &nbsp; Điện thoại: 0900 000 000</p>
+    </div>
+  </footer>
+
+</body>
+</html>
