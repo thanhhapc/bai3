@@ -328,6 +328,38 @@
       color: var(--ink);
     }
 
+    .registration-panel {
+      display: grid;
+      gap: 20px;
+    }
+
+    .submitted-requests h3 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .submitted-requests ul {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .submitted-requests li {
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      color: var(--white);
+      overflow-wrap: anywhere;
+    }
+
+    .submitted-requests p {
+      margin: 8px 0 0;
+      color: #d7e8dc;
+      font-size: 14px;
+    }
+
     .form-field {
       display: grid;
       gap: 7px;
@@ -596,25 +628,32 @@
           <h2 id="cta-title">Cần tư vấn cho cửa hàng của bạn?</h2>
           <p>Để lại thông tin trong biểu mẫu minh họa. Dữ liệu không được gửi đi hoặc lưu lại.</p>
         </div>
-        <form class="registration-form" id="registration-form" novalidate>
-          <div class="form-field">
-            <label for="fullname">Họ tên</label>
-            <input id="fullname" name="fullname" type="text" autocomplete="name" required>
-            <p class="field-error" id="fullname-error" aria-live="polite" hidden></p>
-          </div>
-          <div class="form-field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-            <p class="field-error" id="email-error" aria-live="polite" hidden></p>
-          </div>
-          <div class="form-field">
-            <label for="need">Nhu cầu</label>
-            <textarea id="need" name="need" required></textarea>
-            <p class="field-error" id="need-error" aria-live="polite" hidden></p>
-          </div>
-          <button class="button" type="submit">Gửi yêu cầu</button>
-          <p class="form-status" id="form-status" role="status" aria-atomic="true" hidden></p>
-        </form>
+        <div class="registration-panel">
+          <form class="registration-form" id="registration-form" novalidate>
+            <div class="form-field">
+              <label for="fullname">Họ tên</label>
+              <input id="fullname" name="fullname" type="text" autocomplete="name" required>
+              <p class="field-error" id="fullname-error" aria-live="polite" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+              <p class="field-error" id="email-error" aria-live="polite" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="need">Nhu cầu</label>
+              <textarea id="need" name="need" required></textarea>
+              <p class="field-error" id="need-error" aria-live="polite" hidden></p>
+            </div>
+            <button class="button" type="submit">Gửi yêu cầu</button>
+            <p class="form-status" id="form-status" role="status" aria-atomic="true" hidden></p>
+          </form>
+          <section class="submitted-requests" aria-labelledby="submitted-requests-title">
+            <h3 id="submitted-requests-title">Yêu cầu đã gửi (tạm)</h3>
+            <ul id="submitted-requests-list"></ul>
+            <p>Danh sách chỉ nằm trong trình duyệt và mất khi tải lại trang.</p>
+          </section>
+        </div>
       </div>
     </section>
   </main>
@@ -630,6 +669,7 @@
     const form = document.getElementById("registration-form");
     const submitButton = form.querySelector('button[type="submit"]');
     const statusMessage = document.getElementById("form-status");
+    const submittedRequestsList = document.getElementById("submitted-requests-list");
     const fields = [
       {
         input: document.getElementById("fullname"),
@@ -652,6 +692,7 @@
     ];
 
     let formState = "idle";
+    const submittedRequests = [];
 
     const messagesByState = {
       idle: "",
@@ -666,6 +707,16 @@
       submitButton.textContent = isSending ? "Đang gửi…" : "Gửi yêu cầu";
       statusMessage.textContent = messagesByState[formState];
       statusMessage.hidden = formState === "idle";
+    }
+
+    function renderSubmittedRequests() {
+      submittedRequestsList.replaceChildren();
+
+      for (const request of submittedRequests) {
+        const item = document.createElement("li");
+        item.textContent = `${request.name} — ${request.email}`;
+        submittedRequestsList.append(item);
+      }
     }
 
     renderFormState();
@@ -698,10 +749,17 @@
         return;
       }
 
+      const request = {
+        name: fields[0].input.value.trim(),
+        email: fields[1].input.value.trim()
+      };
+
       formState = "sending";
       renderFormState();
 
       setTimeout(() => {
+        submittedRequests.push(request);
+        renderSubmittedRequests();
         form.reset();
         formState = "success";
         renderFormState();
